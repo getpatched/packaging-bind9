@@ -18,9 +18,9 @@ permissions:
 jobs:
   package:
     if: github.event_name != 'schedule' && !inputs.drift
-    uses: getpatched/actions/.github/workflows/package-ci.yml@47410ebd34322abed259bac0168bc57c30cd2623
+    uses: getpatched/actions/.github/workflows/package-ci.yml@643b9f3dbcd061f04ddb41a5e42dcecefda8dcae
     with:
-      tooling_ref: 47410ebd34322abed259bac0168bc57c30cd2623
+      tooling_ref: 643b9f3dbcd061f04ddb41a5e42dcecefda8dcae
       paired_scan: true
   drift:
     if: github.event_name == 'schedule' || inputs.drift
