@@ -4,4 +4,4 @@ This recipe rebuilds the Debian Trixie amd64 source package `bind9` at `1:9.20.3
 
 [Package CI](.github/workflows/package-ci.yml) runs on pushes to `main` and builds the targets pinned at the pushed branch tip. These checks use a temporary signed APT repository.
 
-Package CI builds the recipe, verifies a signed APT install, runs an installed-package smoke test, and compares advisory scan results for the distro package and rebuild.
+Package CI builds the recipe, verifies a signed APT install, and compares advisory scan results for the distro package and rebuild. The installed smoke test uses `dig` and `host` to resolve a test record from a local DNS fixture with no external network access.
