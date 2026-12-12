@@ -28,12 +28,15 @@ def query_answer(server, executor, command):
         subprocess.run, command, check=True, stdout=subprocess.PIPE, text=True, timeout=5,
     )
     try:
-        answer_query(server)
-    except TimeoutError:
-        # Report a client error (for example unsupported options) before a socket timeout.
-        result.result()
-        raise
-    return result.result().stdout.strip()
+        try:
+            answer_query(server)
+        except TimeoutError:
+            # Report a client error (for example unsupported options) before a socket timeout.
+            result.result()
+            raise
+        return result.result().stdout.strip()
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        raise RuntimeError(f"{command[0]} failed: {error}; stdout={error.stdout!r}") from error
 
 
 def main():
