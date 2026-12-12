@@ -25,7 +25,7 @@ def answer_query(server):
 
 def query_answer(server, executor, command):
     result = executor.submit(
-        subprocess.run, command, check=True, capture_output=True, text=True, timeout=5,
+        subprocess.run, command, check=True, stdout=subprocess.PIPE, text=True, timeout=5,
     )
     try:
         answer_query(server)
