@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "suites": [
+    {
+      "name": "Build ISC ASCII and buffer tests",
+      "command": [
+        "make",
+        "-C",
+        "tests/isc",
+        "ascii_test",
+        "buffer_test"
+      ],
+      "setup": true,
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "ISC ASCII unit tests",
+      "command": [
+        "tests/isc/ascii_test"
+      ],
+      "setup": false,
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "ISC buffer unit tests",
+      "command": [
+        "tests/isc/buffer_test"
+      ],
+      "setup": false,
+      "timeoutSeconds": 300
+    }
+  ]
+}
